@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bus Terminal | Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-page="login">
+
+<div class="auth-page">
+  <!-- Left visual panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-bus-icon"><i class="fas fa-bus-simple"></i></div>
+      <h2>Welcome Back to <span class="text-accent">SmartBus</span></h2>
+      <p>Login to access your bookings, track your buses, and manage your travel dashboard all in one place.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><i class="fas fa-circle-check"></i> View and manage your bookings</div>
+        <div class="auth-feat"><i class="fas fa-circle-check"></i> Real-time bus alerts & notifications</div>
+        <div class="auth-feat"><i class="fas fa-circle-check"></i> Seamless ticket booking experience</div>
+        <div class="auth-feat"><i class="fas fa-circle-check"></i> Travel history & spending insights</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-wrap">
+    <div class="auth-form-box fade-in">
+      <div class="logo">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:20px;font-weight:800">
+          <i class="fas fa-bus-simple" style="color:var(--accent)"></i>
+          Smart<span style="color:var(--accent)">Bus</span> Terminal
+        </a>
+      </div>
+      <h2>Sign in to your account</h2>
+      <p class="auth-sub">Don't have an account? <a href="signup.html">Create one free</a></p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="login-email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" />
+            <i class="fas fa-eye pw-toggle"></i>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:14px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text2)">
+            <input type="checkbox" style="accent-color:var(--accent)"> Remember me
+          </label>
+          <a href="#" style="color:var(--accent);font-weight:600">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        <p>New to SmartBus? <a href="signup.html">Create an account</a></p>
+      </div>
+
+      <div style="margin-top:24px;padding:16px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border);font-size:13px;color:var(--text2)">
+        <i class="fas fa-circle-info" style="color:var(--accent2);margin-right:6px"></i>
+        <strong>Demo:</strong> Register first via signup, or use any credentials you've previously registered.
+      </div>
+
+      <div style="position:absolute;top:24px;right:24px">
+        <button class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun theme-icon"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="notif-container" class="notification-container"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

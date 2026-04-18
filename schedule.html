@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bus Terminal | Schedule</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-page="schedule">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-bus-simple"></i>
+      <span>Smart<span>Bus</span> Terminal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html" class="active">Schedule</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="dashboard.html" class="nav-dash-btn">Dashboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle"><i class="fas fa-sun theme-icon"></i></button>
+      <a href="login.html" class="btn btn-secondary btn-sm nav-login-btn">Login</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm nav-dash-btn" style="display:none">Dashboard</a>
+      <button class="btn btn-secondary btn-sm nav-logout-btn" style="display:none"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-tag">Live Updates</div>
+    <h1>Bus <span class="text-accent">Schedule</span></h1>
+    <p>Real-time departure and arrival times, platform numbers, and status updates.</p>
+  </div>
+</div>
+
+<!-- SCHEDULE CONTENT -->
+<section class="section">
+  <div class="section-inner">
+
+    <!-- Legend -->
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;align-items:center">
+      <span style="font-size:13px;color:var(--text3)">Status:</span>
+      <span class="badge badge-success"><i class="fas fa-circle-check"></i> On Time</span>
+      <span class="badge badge-warning"><i class="fas fa-clock"></i> Delayed</span>
+      <span class="badge badge-danger"><i class="fas fa-circle-xmark"></i> Cancelled</span>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-bar">
+      <i class="fas fa-search" style="color:var(--text3);padding-left:8px;font-size:16px"></i>
+      <input type="text" id="schedule-search" placeholder="Search by destination, route, or bus ID..." />
+      <button class="btn btn-primary" id="schedule-search-btn"><i class="fas fa-search"></i> Search</button>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All Buses</button>
+      <button class="filter-tab" data-filter="on-time">On Time</button>
+      <button class="filter-tab" data-filter="delayed">Delayed</button>
+      <button class="filter-tab" data-filter="cancelled">Cancelled</button>
+      <button class="filter-tab" data-filter="volvo">Volvo AC</button>
+      <button class="filter-tab" data-filter="express">Express</button>
+    </div>
+
+    <!-- Table -->
+    <div class="schedule-table-wrap">
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th><i class="fas fa-route" style="margin-right:6px"></i>Route</th>
+              <th><i class="fas fa-plane-departure" style="margin-right:6px"></i>Departure</th>
+              <th><i class="fas fa-plane-arrival" style="margin-right:6px"></i>Arrival</th>
+              <th><i class="fas fa-signs-post" style="margin-right:6px"></i>Platform</th>
+              <th><i class="fas fa-circle-info" style="margin-right:6px"></i>Status</th>
+              <th><i class="fas fa-seat" style="margin-right:6px"></i>Seats</th>
+              <th><i class="fas fa-tag" style="margin-right:6px"></i>Fare</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text3)">Loading schedule...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Info footer -->
+    <div style="margin-top:20px;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text3)">
+      <span><i class="fas fa-circle-info" style="margin-right:4px"></i>Schedule updates every 5 minutes</span>
+      <span><i class="fas fa-phone" style="margin-right:4px"></i>Helpline: 1800-123-4567 (24/7)</span>
+      <span><i class="fas fa-clock" style="margin-right:4px"></i>Terminal opens: 05:00 AM</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3><i class="fas fa-bus-simple" style="color:var(--accent);margin-right:8px"></i>Smart<span>Bus</span></h3>
+      <p>Reliable, affordable, and comfortable bus services across Punjab and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="booking.html">Book Ticket</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Refund Policy</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">1800-123-4567</a></li><li><a href="#">info@smartbus.in</a></li></ul></div>
+  </div>
+  <div class="footer-bottom container">
+    <span>© 2024 SmartBus Terminal. All rights reserved.</span>
+  </div>
+</footer>
+
+<div id="notif-container" class="notification-container"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

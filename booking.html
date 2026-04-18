@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bus Terminal | Book Ticket</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-page="booking">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-bus-simple"></i>
+      <span>Smart<span>Bus</span> Terminal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="booking.html" class="active">Book Ticket</a></li>
+      <li><a href="dashboard.html" class="nav-dash-btn">Dashboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle"><i class="fas fa-sun theme-icon"></i></button>
+      <a href="login.html" class="btn btn-secondary btn-sm nav-login-btn">Login</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm nav-dash-btn" style="display:none">Dashboard</a>
+      <button class="btn btn-secondary btn-sm nav-logout-btn" style="display:none"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-tag">Easy & Fast</div>
+    <h1>Book Your <span class="text-accent">Ticket</span></h1>
+    <p>Select your bus, choose your seat, and confirm your booking in minutes.</p>
+  </div>
+</div>
+
+<!-- BOOKING CONTENT -->
+<section class="section">
+  <div class="section-inner">
+    <div class="booking-layout">
+      <!-- LEFT: Booking form -->
+      <div>
+        <!-- Step 1: Bus Selection -->
+        <div class="card" style="margin-bottom:24px">
+          <h3 style="font-size:18px;margin-bottom:20px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--accent);color:#0a0e1a;border-radius:50%;font-size:13px;margin-right:10px;font-family:'Space Grotesk',sans-serif">1</span>
+            Select Your Bus
+          </h3>
+          <div class="form-group">
+            <label class="form-label" for="booking-bus">Available Buses</label>
+            <select id="booking-bus" class="form-control">
+              <option value="">-- Choose a bus route --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Seat Selection + Passenger details (shown after bus select) -->
+        <div id="booking-details" class="hidden">
+          <!-- Seat map -->
+          <div class="card" style="margin-bottom:24px">
+            <h3 style="font-size:18px;margin-bottom:16px">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--accent);color:#0a0e1a;border-radius:50%;font-size:13px;margin-right:10px;font-family:'Space Grotesk',sans-serif">2</span>
+              Select Your Seats
+            </h3>
+
+            <!-- Bus front indicator -->
+            <div style="text-align:center;margin-bottom:16px;padding:10px;background:var(--bg3);border-radius:var(--radius);font-size:13px;color:var(--text3)">
+              <i class="fas fa-steering-wheel" style="margin-right:6px"></i> Driver's Cabin — Front of Bus
+            </div>
+
+            <div class="seat-legend">
+              <div class="legend-item"><div class="legend-dot avail"></div> Available</div>
+              <div class="legend-item"><div class="legend-dot selected"></div> Selected</div>
+              <div class="legend-item"><div class="legend-dot taken"></div> Occupied</div>
+            </div>
+
+            <div class="seat-grid" id="seat-grid">
+              <!-- filled by JS -->
+            </div>
+
+            <p style="font-size:13px;color:var(--text3);margin-top:8px">
+              <i class="fas fa-circle-info" style="margin-right:4px"></i>
+              Click seats to select/deselect. Maximum 5 seats per booking.
+            </p>
+          </div>
+
+          <!-- Passenger Details -->
+          <div class="card" style="margin-bottom:24px">
+            <h3 style="font-size:18px;margin-bottom:20px">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--accent);color:#0a0e1a;border-radius:50%;font-size:13px;margin-right:10px;font-family:'Space Grotesk',sans-serif">3</span>
+              Passenger Details
+            </h3>
+            <div class="form-group">
+              <label class="form-label" for="passenger-name">Full Name</label>
+              <div class="input-icon-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="passenger-name" class="form-control" placeholder="Enter passenger name" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label" for="passenger-phone">Phone Number</label>
+              <div class="input-icon-wrap">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="passenger-phone" class="form-control" placeholder="+91 XXXXX XXXXX" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Not logged in notice -->
+        <div id="login-notice" class="card" style="display:none;text-align:center;padding:32px">
+          <i class="fas fa-lock" style="font-size:36px;color:var(--accent);margin-bottom:16px;display:block"></i>
+          <h3 style="margin-bottom:8px">Login Required</h3>
+          <p style="color:var(--text2);margin-bottom:20px">Please login or create an account to book tickets.</p>
+          <div style="display:flex;gap:12px;justify-content:center">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Summary -->
+      <div>
+        <div class="card" style="position:sticky;top:90px">
+          <h3 style="font-size:18px;margin-bottom:20px"><i class="fas fa-receipt" style="color:var(--accent);margin-right:8px"></i>Booking Summary</h3>
+
+          <div class="booking-summary">
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-route" style="margin-right:6px;color:var(--text3)"></i>Route</span>
+              <span class="summary-value" id="sum-route">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-bus" style="margin-right:6px;color:var(--text3)"></i>Bus</span>
+              <span class="summary-value" id="sum-bus">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-clock" style="margin-right:6px;color:var(--text3)"></i>Timing</span>
+              <span class="summary-value" id="sum-depart">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-signs-post" style="margin-right:6px;color:var(--text3)"></i>Platform</span>
+              <span class="summary-value" id="sum-platform">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-chair" style="margin-right:6px;color:var(--text3)"></i>Seats</span>
+              <span class="summary-value" id="sum-seats">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label"><i class="fas fa-circle-info" style="margin-right:6px;color:var(--text3)"></i>Status</span>
+              <span class="summary-value" id="sum-status">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Base Fare</span>
+              <span class="summary-value" id="sum-price">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">GST (5%)</span>
+              <span class="summary-value" id="sum-gst">—</span>
+            </div>
+            <div class="summary-row" style="border-top:2px solid var(--border);padding-top:16px;margin-top:4px">
+              <span class="summary-label" style="font-weight:700;color:var(--text)">Total Amount</span>
+              <span class="summary-value summary-total" id="sum-total">₹0</span>
+            </div>
+          </div>
+
+          <button id="confirm-book-btn" class="btn btn-primary btn-full" style="margin-top:20px;padding:16px">
+            <i class="fas fa-check-circle"></i> Confirm Booking
+          </button>
+
+          <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text3)">
+            <i class="fas fa-shield-halved" style="margin-right:4px;color:var(--accent3)"></i>
+            Secure booking. Free cancellation up to 2 hrs before departure.
+          </div>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+            <p style="font-size:12px;color:var(--text3);margin-bottom:10px">We accept:</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <span style="padding:4px 10px;background:var(--bg3);border-radius:6px;font-size:11px;font-weight:600"><i class="fas fa-credit-card" style="margin-right:4px"></i>Card</span>
+              <span style="padding:4px 10px;background:var(--bg3);border-radius:6px;font-size:11px;font-weight:600"><i class="fas fa-mobile" style="margin-right:4px"></i>UPI</span>
+              <span style="padding:4px 10px;background:var(--bg3);border-radius:6px;font-size:11px;font-weight:600"><i class="fas fa-building-columns" style="margin-right:4px"></i>NetBanking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3><i class="fas fa-bus-simple" style="color:var(--accent);margin-right:8px"></i>Smart<span>Bus</span></h3>
+      <p>Hassle-free bus ticket booking across Punjab and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="booking.html">Book Ticket</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h4>Policies</h4><ul><li><a href="#">Refund Policy</a></li><li><a href="#">Cancellation Rules</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Helpline: 1800-123-4567</a></li></ul></div>
+  </div>
+  <div class="footer-bottom container">
+    <span>© 2024 SmartBus Terminal. All rights reserved.</span>
+  </div>
+</footer>
+
+<div id="notif-container" class="notification-container"></div>
+<script src="js/script.js"></script>
+<script>
+// Show login notice if not logged in
+document.addEventListener('DOMContentLoaded', () => {
+  if (!Auth.isLoggedIn()) {
+    const notice = document.getElementById('login-notice');
+    if (notice) notice.style.display = 'block';
+    const confirmBtn = document.getElementById('confirm-book-btn');
+    if (confirmBtn) {
+      confirmBtn.innerHTML = '<i class="fas fa-lock"></i> Login to Book';
+      confirmBtn.onclick = () => window.location.href = 'login.html';
+    }
+  }
+});
+</script>
+</body>
+</html>

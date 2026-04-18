@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bus Terminal | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-page="dashboard">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-bus-simple"></i>
+      <span>Smart<span>Bus</span> Terminal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle"><i class="fas fa-sun theme-icon"></i></button>
+      <button class="btn btn-secondary btn-sm nav-logout-btn"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar dash-avatar">A</div>
+      <div class="user-name dash-user-name">Loading...</div>
+      <div class="user-email dash-user-email">...</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="active" data-dash-tab="overview"><i class="fas fa-gauge-high"></i> Overview</a></li>
+      <li><a href="#" data-dash-tab="bookings"><i class="fas fa-ticket"></i> My Bookings</a></li>
+      <li><a href="booking.html"><i class="fas fa-plus-circle"></i> New Booking</a></li>
+      <li><a href="schedule.html"><i class="fas fa-calendar-days"></i> Bus Schedule</a></li>
+      <li><a href="contact.html"><i class="fas fa-headset"></i> Support</a></li>
+      <li style="margin-top:auto">
+        <a href="#" class="nav-logout-btn" style="color:var(--danger)"><i class="fas fa-right-from-bracket"></i> Logout</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+    <!-- OVERVIEW PANEL -->
+    <div class="dash-panel active" id="panel-overview">
+      <div class="dash-greeting">
+        <h2 id="dash-greet">Loading...</h2>
+        <p style="color:var(--text2);font-size:14px"><i class="fas fa-calendar" style="margin-right:6px"></i><span id="dash-date"></span></p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card fade-in">
+          <div class="s-icon s-icon-amber"><i class="fas fa-ticket"></i></div>
+          <div class="s-val" id="stat-total">0</div>
+          <div class="s-label">Total Bookings</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="s-icon s-icon-green"><i class="fas fa-circle-check"></i></div>
+          <div class="s-val" id="stat-confirmed">0</div>
+          <div class="s-label">Confirmed</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="s-icon s-icon-red"><i class="fas fa-circle-xmark"></i></div>
+          <div class="s-val" id="stat-cancelled">0</div>
+          <div class="s-label">Cancelled</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="s-icon s-icon-blue"><i class="fas fa-indian-rupee-sign"></i></div>
+          <div class="s-val" id="stat-spent">₹0</div>
+          <div class="s-label">Total Spent</div>
+        </div>
+      </div>
+
+      <!-- Grid row -->
+      <div class="dash-grid">
+        <!-- Recent Bookings Preview -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h3 style="font-size:18px"><i class="fas fa-clock-rotate-left" style="color:var(--accent);margin-right:8px"></i>Recent Bookings</h3>
+            <a href="#" data-dash-tab="bookings" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div id="bookings-list-preview"></div>
+        </div>
+
+        <!-- Quick Actions + Bus Alerts -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="card">
+            <h3 style="font-size:18px;margin-bottom:16px"><i class="fas fa-bolt" style="color:var(--accent);margin-right:8px"></i>Quick Actions</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <a href="booking.html" class="btn btn-primary"><i class="fas fa-ticket"></i> Book New Ticket</a>
+              <a href="schedule.html" class="btn btn-secondary"><i class="fas fa-calendar-days"></i> View Schedule</a>
+              <a href="contact.html" class="btn btn-secondary"><i class="fas fa-headset"></i> Get Support</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;margin-bottom:16px"><i class="fas fa-triangle-exclamation" style="color:var(--accent);margin-right:8px"></i>Live Alerts</h3>
+            <div style="display:flex;flex-direction:column;gap:10px" id="live-alerts">
+              <div style="padding:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:10px;font-size:13px">
+                <strong style="color:var(--accent)"><i class="fas fa-clock" style="margin-right:5px"></i>BT-103 Delayed</strong>
+                <p style="color:var(--text2);margin-top:4px">Ludhiana → Amritsar delayed by 25 min. New ETA 10:40 AM.</p>
+              </div>
+              <div style="padding:12px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;font-size:13px">
+                <strong style="color:var(--danger)"><i class="fas fa-circle-xmark" style="margin-right:5px"></i>BT-105 Cancelled</strong>
+                <p style="color:var(--text2);margin-top:4px">Ludhiana → Jammu service cancelled for today. Please rebook.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS PANEL -->
+    <div class="dash-panel" id="panel-bookings">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <h2 style="font-size:24px"><i class="fas fa-ticket" style="color:var(--accent);margin-right:8px"></i>My Bookings</h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px"></i>
+            <input type="text" id="quick-search" class="form-control" placeholder="Search bookings..." style="padding-left:36px;max-width:220px" />
+          </div>
+          <a href="booking.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Booking</a>
+        </div>
+      </div>
+      <div id="bookings-list" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </main>
+</div>
+
+<div id="notif-container" class="notification-container"></div>
+
+<script src="js/script.js"></script>
+<script>
+// Set today's date
+document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-IN', {
+  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+});
+
+// Wire up preview bookings list
+document.addEventListener('DOMContentLoaded', () => {
+  // Link "View All" to bookings tab
+  document.querySelectorAll('[data-dash-tab="bookings"]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('[data-dash-tab]').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('[data-dash-tab="bookings"]').forEach(t => t.classList.add('active'));
+      document.getElementById('panel-bookings').classList.add('active');
+    });
+  });
+
+  // Populate preview
+  setTimeout(() => {
+    const user = Auth.currentUser();
+    if (!user) return;
+    const bookings = Bookings.getAll().reverse().slice(0, 3);
+    const preview = document.getElementById('bookings-list-preview');
+    if (!preview) return;
+    if (!bookings.length) {
+      preview.innerHTML = `<div class="empty-state" style="padding:30px"><i class="fas fa-ticket"></i><h3>No bookings yet</h3><p>Book your first ticket</p></div>`;
+      return;
+    }
+    preview.innerHTML = bookings.map(b => `
+      <div class="booking-card" style="margin-bottom:10px">
+        <div style="background:rgba(245,158,11,0.1);border-radius:10px;padding:10px 12px;text-align:center">
+          <i class="fas fa-bus" style="color:var(--accent);font-size:18px"></i>
+        </div>
+        <div class="booking-route">
+          <div class="route" style="font-size:14px">${b.route}</div>
+          <div class="details">${b.departure} · ${b.platform} · Seats: ${b.seats?.join(', ')}</div>
+        </div>
+        <span class="badge badge-${b.status === 'Confirmed' ? 'success' : 'danger'}" style="flex-shrink:0">${b.status}</span>
+      </div>
+    `).join('');
+  }, 500);
+});
+</script>
+</body>
+</html>
